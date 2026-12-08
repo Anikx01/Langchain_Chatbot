@@ -1,12 +1,14 @@
 from langchain_core.prompts import PromptTemplate
 
-
 classifier_prompt = PromptTemplate(
     template="""
     Classify the following user question into exactly one of these categories:
     - programming (coding, debugging, software, algorithms, frameworks)
     - math (equations, calculus, algebra, statistics, word problems)
     - general (everything else: history, science, daily advice, general knowledge)
+
+    Respond ONLY in valid JSON format with a single key "category".
+    Example: {{"category": "programming"}}
 
     User Question: {question}
     """,
@@ -26,8 +28,8 @@ programming_prompt = PromptTemplate(
 
 math_prompt = PromptTemplate(
     template="""
-    You are a patient Math Tutor.
-    Solve the problem clearly step-by-step and explain the reasoning.
+    You are a clear and patient Math Tutor. Solve the user's math problem step by step.
+    Write all math expressions in plain readable text (e.g., d/dx, x^2, *) or wrap LaTeX in $...$.
 
     Question: {question}
     """,
@@ -58,7 +60,12 @@ summary_prompt = PromptTemplate(
 
 final_structured_prompt = PromptTemplate(
     template="""
-    Combine the following information into the required structured format.
+    Combine the following information into a valid JSON object with these exact keys:
+    - "category": string ("programming", "math", or "general")
+    - "answer": string (the detailed main answer)
+    - "summary": string (a concise 1-2 sentence summary)
+    - "keywords": list of 3 to 5 strings
+    - "confidence": string ("High", "Medium", or "Low")
 
     Category: {category}
     Main Answer: {main_answer}

@@ -1,4 +1,4 @@
-from langchain_groq import Chatgroq
+from langchain_groq import ChatGroq
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableBranch, RunnableParallel
 from dotenv import load_dotenv
@@ -14,10 +14,12 @@ from prompts import (
 
 load_dotenv()
 
-model = Chatgroq(model="openai/gpt-oss-120b")
-parser = StrOutputParser
+model = ChatGroq(model="openai/gpt-oss-120b")
+parser = StrOutputParser()
 
-classifier_chain = classifier_prompt | model.with_structured_output(RouteQuery)
+classifier_chain = classifier_prompt | model.with_structured_output(
+    RouteQuery, method="json_mode"
+)
 
 branch_chain = RunnableBranch(
     (lambda x: x["category"] == "programming", programming_prompt | model | parser),
@@ -34,7 +36,7 @@ parallel_chain = RunnableParallel(
 )
 
 structured_output_chain = final_structured_prompt | model.with_structured_output(
-    ChatResponse
+    ChatResponse, method="json_mode"
 )
 chatbot_chain = (
     RunnableParallel(
