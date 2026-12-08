@@ -1,20 +1,20 @@
-from langchain_core import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 
-classifier_prompt=PromptTemplate(
+classifier_prompt = PromptTemplate(
     template="""
     Classify the following user question into exactly one of these categories:
     - programming (coding, debugging, software, algorithms, frameworks)
     - math (equations, calculus, algebra, statistics, word problems)
     - general (everything else: history, science, daily advice, general knowledge)
 
-    User Question: {question},
-    """
+    User Question: {question}
+    """,
     input_variables=["question"],
-    
 )
 
-programming_prompt=PromptTemplate(
+
+programming_prompt = PromptTemplate(
     template="""
     You are an expert Programming Assistant.
     Provide a clear, accurate answer with clean code examples if helpful.
@@ -22,8 +22,8 @@ programming_prompt=PromptTemplate(
     Question: {question}
     """,
     input_variables=["question"],
-    
 )
+
 math_prompt = PromptTemplate(
     template="""
     You are a patient Math Tutor.
@@ -43,6 +43,7 @@ general_prompt = PromptTemplate(
     """,
     input_variables=["question"],
 )
+
 
 summary_prompt = PromptTemplate(
     template="""
