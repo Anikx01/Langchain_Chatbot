@@ -52,10 +52,10 @@ Langchain_Chatbot/
 
 1. **Clone the repository:**
 
-   ```bash
-   git clone [https://github.com/Anikx01/Langchain_Chatbot.git](https://github.com/Anikx01/Langchain_Chatbot.git)
-   cd Langchain_Chatbot
-   ```
+```bash
+ git clone [https://github.com/Anikx01/Langchain_Chatbot.git](https://github.com/Anikx01/Langchain_Chatbot.git)
+ cd Langchain_Chatbot
+```
 
 2. **Create and activate a virtual environment:**
 
